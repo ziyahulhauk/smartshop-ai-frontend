@@ -12,7 +12,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
-
+import { addToCart } from "../api/cartApi";
 import adminBg from "../assets/admin-bg.png";
 
 function Home() {
@@ -67,6 +67,38 @@ function Home() {
     return () =>
       clearInterval(interval);
   }, []);
+
+  const handleAddToCart = async (
+  productId
+) => {
+  try {
+    const userId =
+      localStorage.getItem(
+        "userId"
+      );
+
+    if (!userId) {
+      alert("Please Login First");
+      return;
+    }
+
+    await addToCart({
+      userId,
+      productId,
+      quantity: 1,
+    });
+
+    alert(
+      "Added To Cart 🛒"
+    );
+  } catch (err) {
+    console.log(err);
+
+    alert(
+      "Failed To Add Cart ❌"
+    );
+  }
+};
 
   // FETCH PRODUCTS
   const fetchProducts =
@@ -463,14 +495,13 @@ const handleAI =
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {featuredProducts.map(
             (product) => (
-              <ProductCard
-                key={
-                  product._id
-                }
-                product={
-                  product
-                }
-              />
+             <ProductCard
+  key={product._id}
+  product={product}
+  addToCart={
+    handleAddToCart
+  }
+/>
             )
           )}
         </div>

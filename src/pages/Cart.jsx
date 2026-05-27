@@ -385,7 +385,7 @@ function Cart() {
                 );
 
                 await axios.post(
-                  "http://localhost:5000/api/orders/create",
+                  "https://smartshop-ai-backend-8iff.onrender.com/api/orders/create",
                   {
                     userId,
 

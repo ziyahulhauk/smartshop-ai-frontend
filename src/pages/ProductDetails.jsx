@@ -26,9 +26,15 @@ import {
 
 import adminBg from "../assets/admin-bg.png";
 
+import {
+  FaStar,
+  FaHeart,
+  FaShoppingCart,
+  FaUserCircle,
+} from "react-icons/fa";
+
 function ProductDetails() {
-  const { id } =
-    useParams();
+  const { id } = useParams();
 
   const [product, setProduct] =
     useState(null);
@@ -44,21 +50,16 @@ function ProductDetails() {
 
   useEffect(() => {
     fetchProduct();
-
     fetchReviews();
-  }, []);
+  }, [id]);
 
   const fetchProduct =
     async () => {
       try {
         const res =
-          await getProduct(
-            id
-          );
+          await getProduct(id);
 
-        setProduct(
-          res.data
-        );
+        setProduct(res.data);
       } catch (err) {
         console.log(err);
       }
@@ -68,13 +69,9 @@ function ProductDetails() {
     async () => {
       try {
         const res =
-          await getReviews(
-            id
-          );
+          await getReviews(id);
 
-        setReviews(
-          res.data
-        );
+        setReviews(res.data || []);
       } catch (err) {
         console.log(err);
       }
@@ -88,12 +85,17 @@ function ProductDetails() {
             "userId"
           );
 
+        if (!userId) {
+          alert(
+            "Please Login First"
+          );
+          return;
+        }
+
         await addToCart({
           userId,
-
           productId:
             product._id,
-
           quantity: 1,
         });
 
@@ -113,9 +115,15 @@ function ProductDetails() {
             "userId"
           );
 
+        if (!userId) {
+          alert(
+            "Please Login First"
+          );
+          return;
+        }
+
         await addWishlist({
           userId,
-
           productId:
             product._id,
         });
@@ -130,19 +138,36 @@ function ProductDetails() {
 
   const handleReview =
     async () => {
+      if (
+        !rating ||
+        !comment
+      ) {
+        alert(
+          "Please add rating and comment ❌"
+        );
+
+        return;
+      }
+
       try {
         const userId =
           localStorage.getItem(
             "userId"
           );
 
+        if (!userId) {
+          alert(
+            "Please Login First"
+          );
+
+          return;
+        }
+
         await addReview({
           productId: id,
-
           userId,
-
-          rating,
-
+          rating:
+            Number(rating),
           comment,
         });
 
@@ -151,7 +176,6 @@ function ProductDetails() {
         );
 
         setRating("");
-
         setComment("");
 
         fetchReviews();
@@ -160,12 +184,13 @@ function ProductDetails() {
       }
     };
 
-  if (!product)
+  if (!product) {
     return (
       <h1 className="text-white text-center mt-20 text-4xl">
         Loading...
       </h1>
     );
+  }
 
   return (
     <div
@@ -179,12 +204,13 @@ function ProductDetails() {
     >
       {/* PRODUCT */}
       <div className="grid md:grid-cols-2 gap-10 backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8 shadow-2xl">
-        
+
         {/* IMAGE */}
         <div>
           <img
             src={
-              product.image
+              product.image ||
+              "https://via.placeholder.com/500"
             }
             alt={
               product.name
@@ -195,10 +221,9 @@ function ProductDetails() {
 
         {/* DETAILS */}
         <div className="text-white">
+
           <span className="bg-green-500/20 border border-green-400/20 text-green-300 px-4 py-2 rounded-full text-sm">
-            {
-              product.category
-            }
+            {product.category}
           </span>
 
           <h1 className="text-5xl font-extrabold mt-6">
@@ -209,54 +234,102 @@ function ProductDetails() {
             ₹ {product.price}
           </p>
 
+          <div className="flex items-center gap-3 mt-5">
+
+            <div className="flex text-yellow-400 text-2xl">
+              <FaStar />
+              <FaStar />
+              <FaStar />
+              <FaStar />
+              <FaStar className="text-gray-500" />
+            </div>
+
+            <p className="text-gray-300">
+              ({reviews.length} Reviews)
+            </p>
+
+          </div>
+
+          <div className="mt-6">
+            <span className="bg-green-500/20 border border-green-400/20 text-green-300 px-5 py-2 rounded-full">
+              In Stock ✅
+            </span>
+          </div>
+
           <p className="mt-8 text-gray-300 text-lg leading-8">
-            {
-              product.description
-            }
+            {product.description}
           </p>
 
           {/* BUTTONS */}
-          <div className="flex flex-wrap gap-4 mt-10">
+          <div className="flex flex-wrap gap-5 mt-10">
+
             <button
               onClick={
                 handleAddToCart
               }
-              className="bg-green-500 hover:bg-green-600 transition-all duration-300 text-white px-8 py-4 rounded-2xl font-bold shadow-xl"
+              className="flex items-center gap-3 bg-green-500 hover:bg-green-600 transition-all duration-300 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl hover:scale-105"
             >
-              Add To Cart 🛒
+              <FaShoppingCart />
+              Add To Cart
             </button>
 
             <button
               onClick={
                 handleWishlist
               }
-              className="bg-pink-500 hover:bg-pink-600 transition-all duration-300 text-white px-8 py-4 rounded-2xl font-bold shadow-xl"
+              className="flex items-center gap-3 bg-pink-500 hover:bg-pink-600 transition-all duration-300 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl hover:scale-105"
             >
-              Wishlist ❤️
+              <FaHeart />
+              Wishlist
             </button>
+
           </div>
         </div>
       </div>
 
       {/* REVIEW SECTION */}
       <div className="mt-16 backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8 shadow-2xl">
+
         <h2 className="text-4xl font-extrabold text-white mb-8 tracking-[4px]">
           CUSTOMER REVIEWS ⭐
         </h2>
 
         {/* ADD REVIEW */}
         <div className="grid gap-5 mb-12">
-          <input
-            type="number"
-            placeholder="Rating (1-5)"
+
+          <select
             value={rating}
             onChange={(e) =>
               setRating(
                 e.target.value
               )
             }
-            className="bg-white/10 border border-white/20 text-white placeholder-gray-300 p-4 rounded-2xl outline-none"
-          />
+            className="bg-white text-black p-4 rounded-2xl outline-none"
+          >
+            <option value="">
+              Select Rating
+            </option>
+
+            <option value="5">
+              ⭐⭐⭐⭐⭐
+            </option>
+
+            <option value="4">
+              ⭐⭐⭐⭐
+            </option>
+
+            <option value="3">
+              ⭐⭐⭐
+            </option>
+
+            <option value="2">
+              ⭐⭐
+            </option>
+
+            <option value="1">
+              ⭐
+            </option>
+          </select>
 
           <textarea
             placeholder="Write your review..."
@@ -277,33 +350,78 @@ function ProductDetails() {
           >
             Submit Review
           </button>
+
         </div>
 
         {/* REVIEW LIST */}
         <div className="space-y-6">
-          {reviews.map(
-            (review) => (
-              <div
-                key={
-                  review._id
-                }
-                className="bg-white/10 border border-white/20 rounded-2xl p-6 text-white"
-              >
-                <h3 className="text-2xl font-bold text-yellow-400">
-                  ⭐ {
-                    review.rating
-                  }
-                  /5
-                </h3>
 
-                <p className="mt-4 text-gray-300 leading-7">
-                  {
-                    review.comment
+          {reviews.length === 0 ? (
+            <div className="text-center text-gray-400 text-xl py-10">
+              No Reviews Yet 😢
+            </div>
+          ) : (
+            reviews.map(
+              (review) => (
+                <div
+                  key={
+                    review._id
                   }
-                </p>
-              </div>
+                  className="bg-white/10 border border-white/20 rounded-3xl p-6 text-white backdrop-blur-xl"
+                >
+
+                  <div className="flex items-center justify-between flex-wrap gap-4">
+
+                    <div className="flex items-center gap-4">
+
+                      <div className="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center">
+                        <FaUserCircle className="text-3xl text-green-400" />
+                      </div>
+
+                      <div>
+                        <h2 className="text-xl font-bold">
+                          {review
+                            .userId
+                            ?.name ||
+                            "User"}
+                        </h2>
+
+                        <p className="text-gray-400 text-sm">
+                          Verified Buyer
+                        </p>
+                      </div>
+
+                    </div>
+
+                    <div className="flex items-center gap-1 text-yellow-400 text-xl">
+
+                      {[...Array(
+                        Number(
+                          review.rating
+                        )
+                      )].map(
+                        (_, i) => (
+                          <FaStar
+                            key={i}
+                          />
+                        )
+                      )}
+
+                    </div>
+
+                  </div>
+
+                  <p className="mt-6 text-gray-300 leading-8 text-lg">
+                    {
+                      review.comment
+                    }
+                  </p>
+
+                </div>
+              )
             )
           )}
+
         </div>
       </div>
     </div>

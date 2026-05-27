@@ -125,7 +125,7 @@ function Login() {
       // SEND TO BACKEND
       const res =
         await axios.post(
-          "http://localhost:5000/api/auth/google",
+          "https://smartshop-ai-backend-8iff.onrender.com/api/auth/google",
           userData
         );
 

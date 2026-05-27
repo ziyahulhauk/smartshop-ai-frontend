@@ -144,7 +144,7 @@ function AIChat() {
       try {
         const res =
           await axios.get(
-            `http://localhost:5000/api/chats/${userId}`
+            `https://smartshop-ai-backend-8iff.onrender.com/api/chats/${userId}`
           );
 
         setChats(
@@ -161,7 +161,7 @@ function AIChat() {
       try {
         const res =
           await axios.get(
-            `http://localhost:5000/api/chats/${userId}`
+            `https://smartshop-ai-backend-8iff.onrender.com/api/chats/${userId}`
           );
 
         const chat =
@@ -191,7 +191,7 @@ function AIChat() {
       try {
         const res =
           await axios.post(
-            "http://localhost:5000/api/chats/create",
+            "https://smartshop-ai-backend-8iff.onrender.com/api/chats/create",
             {
               userId,
             }
@@ -237,7 +237,7 @@ function AIChat() {
     async (chatId) => {
       try {
         await axios.delete(
-          `http://localhost:5000/api/chats/${chatId}`
+          `https://smartshop-ai-backend-8iff.onrender.com/api/chats/${chatId}`
         );
 
         if (
@@ -313,7 +313,7 @@ function AIChat() {
         try {
           const newChat =
             await axios.post(
-              "http://localhost:5000/api/chats/create",
+              "https://smartshop-ai-backend-8iff.onrender.com/api/chats/create",
               {
                 userId,
               }
@@ -353,7 +353,7 @@ function AIChat() {
       try {
         // SAVE USER MESSAGE
         await axios.post(
-          "http://localhost:5000/api/chats/message",
+          "https://smartshop-ai-backend-8iff.onrender.com/api/chats/message",
           {
             chatId:
               activeChatId,
@@ -368,7 +368,7 @@ function AIChat() {
         // AI RESPONSE
         const aiRes =
           await axios.post(
-            "http://localhost:5000/api/ai/chat",
+            "https://smartshop-ai-backend-8iff.onrender.com/api/ai/chat",
             {
               message:
                 finalMessage,
@@ -404,7 +404,7 @@ function AIChat() {
 
         // SAVE AI
         await axios.post(
-          "http://localhost:5000/api/chats/message",
+          "https://smartshop-ai-backend-8iff.onrender.com/api/chats/message",
           {
             chatId:
               activeChatId,

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://smartshop-ai-backend-8iff.onrender.com/api",
 });
 
 // ➕ Add To Cart
